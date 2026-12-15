@@ -77,18 +77,20 @@ EXPECTED_VISUAL_IMAGES = {
     "MainMenu.jpg": (531, 986),
     "FrameSettingsBackground.jpg": (1920, 1080),
     "MessageBox.jpg": (830, 429),
-    "GameMenu.jpg": (470, 655),
-    "ItemMenu.jpg": (503, 818),
     "Login.jpg": (550, 200),
 }
 
 # Preserve original login dimensions used by Creator 1.x.
 LEGACY_VISUAL_IMAGE_SIZES = {"Login.jpg": {(857, 238)}, "FrameSettingsBackground.jpg": {(1247, 900)}}
 
-# Optional Visual Pack assets introduced by newer Creator versions.
-# They are accepted and validated when present, but are not required so that
-# legacy Visual Packs remain valid for Community submissions.
+# Validate optional views and retired menu images whenever present.
 OPTIONAL_VISUAL_IMAGES = {
+    "GameMenu.jpg": ((470, 655),),
+    "ItemMenu.jpg": ((503, 818),),
+    "NotificationView.jpg": ((1920, 1080),),
+    "DownloadView.jpg": ((1920, 1080),),
+    "WebBrowserView.jpg": ((1920, 1080),),
+    "GameOptionsView.jpg": ((1920, 1080),),
     "SettingsBackground.jpg": ((487, 1080),),
     # 1100x300 is canonical. Preserve older 984x300 and 1300x300 packs.
     "HomeProfileCard.jpg": ((1100, 300), (984, 300), (1300, 300)),

@@ -1874,6 +1874,20 @@
     },
     {
       "type": "visual",
+      "id": "dreamcast-f72f797d",
+      "name": "Dreamcast",
+      "author": "Brioche23",
+      "owner": "BBBrioche23",
+      "version": "1.0.0",
+      "description": "A dreamcast-inspired visual pack.",
+      "previewUrl": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/dreamcast-f72f797d.jpg",
+      "downloadUrl": "https://github.com/Mike-Aniki/AnikiCommunityPacks/releases/download/pack-dreamcast-f72f797d-v1.0.0/dreamcast-f72f797d-v1.0.0.zip",
+      "publishedAt": "2026-12-15",
+      "updatedAt": "2026-12-15",
+      "featured": false
+    },
+    {
+      "type": "visual",
       "id": "fallout-visual-pack-048d1ac0",
       "name": "Fallout Visual Pack",
       "author": "Hechmanic",

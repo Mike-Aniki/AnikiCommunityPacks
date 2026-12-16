@@ -55,7 +55,7 @@ jobs:
             }
             const typeLine = report.split('\n').find(line => line.startsWith('Type: '));
             const packType = typeLine ? typeLine.substring('Type: '.length) : 'Community Pack';
-            const body = `${marker}\n${ok ? `✅ **Automatic ${packType} validation passed.**` : `❌ **Automatic ${packType} validation failed.**`}\n\n\`\`\`text\n${report}\n\`\`\`\n\n${ok ? 'The package is valid. It has been approved automatically and publication is starting.' : 'Replace or fix the submitted ZIP / multipart files, then edit the issue to run validation again.'}`;
+            const body = `${marker}\n${ok ? `✅ **Automatic ${packType} validation passed.**` : `❌ **Automatic ${packType} validation failed.**`}\n\n\`\`\`text\n${report}\n\`\`\`\n\n${ok ? 'The package is valid. It has been approved automatically and publication is starting.' : 'To retry, edit the original issue and save your changes. If you exported new files, replace the old attachments in the ZIP field first. Posting a comment does not restart validation.'}`;
             const { owner, repo } = context.repo;
             const issue_number = context.issue.number;
             const labels = [

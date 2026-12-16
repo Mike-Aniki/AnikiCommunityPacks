@@ -1050,6 +1050,20 @@
     },
     {
       "type": "login",
+      "id": "dreamcast-startup-2e49c2d4",
+      "name": "Dreamcast Startup",
+      "author": "Brioche23",
+      "owner": "BBBrioche23",
+      "version": "1.0.0",
+      "description": "The original dreamcast startup video.",
+      "previewUrl": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/dreamcast-startup-2e49c2d4.png",
+      "downloadUrl": "https://github.com/Mike-Aniki/AnikiCommunityPacks/releases/download/pack-dreamcast-startup-2e49c2d4-v1.0.0/dreamcast-startup-2e49c2d4-v1.0.0.zip",
+      "publishedAt": "2026-12-16",
+      "updatedAt": "2026-12-16",
+      "featured": false
+    },
+    {
+      "type": "login",
       "id": "fallout-login-screen-1435bc73",
       "name": "Fallout Login Screen",
       "author": "Hechmanic",

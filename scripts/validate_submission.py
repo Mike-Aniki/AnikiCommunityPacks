@@ -177,7 +177,118 @@ COLOR_VALUE = re.compile(r"^#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?$")
 
 
 class ValidationError(Exception):
-    pass
+    component: str | None = None
+
+
+def failure_report(stage: str, error: Exception, pack_type: str = "") -> list[str]:
+    """Keep the original diagnostic for support, with recovery steps for the creator."""
+    reason = " ".join(str(error).split()).replace("`", "'")[:1000]
+    component = getattr(error, "component", None)
+    kind = component or pack_type
+    display = PACK_DISPLAY.get(pack_type, "Community Pack")
+    message = reason.lower()
+    problem = "We could not verify the exported ZIP."
+    steps = ["Open your project in Aniki Pack Creator and export it again.",
+             "Use the exported ZIP directly. Do not unzip or rename its contents."]
+
+    conflict = re.match(r"Nested (Visual|Login|Color|Sound) Pack ID '([^']+)' belongs to GitHub user @([\w-]+)", reason)
+    if conflict:
+        label, pack_id, owner = conflict.groups()
+        problem = f"The {label} Pack in your Complete Pack belongs to @{owner}."
+        steps = ["Open your Complete Pack project in Aniki Pack Creator."]
+        if label in ("Sound", "Color"):
+            steps.append(f"Remove the optional {label} Pack or replace it with your own.")
+        else:
+            steps.append(f"Replace the required {label} Pack with one from your own project.")
+        steps.append("Export the Complete Pack again.")
+        reason = f"{label} Pack ID: {pack_id}"
+    elif "catalog.json" in message or "no stored" in message or "more than one published" in message or "unexpected resolver error" in message:
+        problem = "A maintainer needs to check this submission."
+        steps = ["Keep your files as they are. Ask a maintainer to review the details below."]
+    elif "belongs to github user" in message or "owned by github user" in message:
+        problem = "This pack ID belongs to another GitHub account."
+        steps = ["Only the account shown below can submit an update.",
+                 "For a new pack, start a new project with your own content and export it.",
+                 "If the owner looks wrong, ask a maintainer to check the catalog."]
+    elif "already used" in message or "already published" in message or "already linked" in message:
+        problem = "This pack ID is already in use."
+        steps = ["Check the existing pack below. For a different pack, create a new project.",
+                 "For an update, use the original project and the original GitHub account."]
+    elif "submission type" in message or "must be marked" in message:
+        problem = "The submission type does not match the catalog."
+        steps = ["Edit the Submission type field in the issue.",
+                 "Choose New pack for a new ID or Update to an existing pack for a published ID."]
+    elif "must be newer" in message or "would downgrade" in message:
+        problem = "The submitted version is too old."
+        steps = ["Choose a higher version than the one below (for example, 1.0.0 to 1.0.1).",
+                 "Save the new version in your project and export again."]
+    elif "type label" in message:
+        problem = "GitHub could not identify the pack type."
+        steps = ["Ask a maintainer to keep exactly one submission label matching your pack."]
+    elif "could not download" in message:
+        problem = "GitHub could not download the attachment."
+        steps = ["Check that the link in the issue opens. Upload the ZIP again if it is broken.",
+                 "If the link works, retry later or ask a maintainer for help."]
+    elif "250 mb" in message or "500 mb" in message:
+        problem = "The pack exceeds the size limit shown below."
+        steps = ["Reduce the size of your source media and export again.",
+                 "Splitting the ZIP does not change the total size limit."]
+    elif "missing part(s)" in message:
+        problem = "Some parts of the upload are missing."
+        steps = ["Find the part numbers listed below in your original export.",
+                 "Add those files to the ZIP field without removing the other parts."]
+    elif "multipart" in message or "chunk.bin" in message or "part number" in message:
+        problem = "The ZIP parts could not be combined."
+        steps = ["Remove the old attachments from the ZIP field.",
+                 "Attach each part from a single export exactly once. Do not add the full ZIP."]
+    elif "issue body is empty" in message:
+        problem = "The submission form is empty."
+        steps = ["Fill in the original issue form, including the pack ZIP field."]
+    elif stage == "UPLOAD" or "attachment" in message or "issue body" in message:
+        problem = "GitHub could not read the pack attachment."
+        steps = ["Edit the original issue and attach one exported ZIP in the pack ZIP field.",
+                 "For a split export, attach all parts from that export instead."]
+    elif "preview" in message:
+        problem = "The pack needs one valid preview image."
+        steps = ["Choose a JPG or PNG up to 20 MB as the community preview in Pack Creator.",
+                 "Export the pack again with the preview included."]
+    elif "semantic version" in message:
+        problem = "The version number is invalid."
+        steps = ["Enter three numbers separated by dots, for example 1.0.0, then export again."]
+    elif any(key in message for key in ("description", "author", "pack name")):
+        problem = "A project field needs correction."
+        steps = ["Correct the field shown below in Pack Creator and export again."]
+    elif "missing required" in message or "unexpected file" in message:
+        problem = "The ZIP contents do not match the selected pack type."
+        steps = ["Check the file list below and the pack type selected on GitHub.",
+                 "Export the project again and attach the original ZIP without repacking it."]
+    elif kind == "login" and ("mp4" in message or "codec" in message):
+        problem = "The login video could not be verified."
+        steps = ["Use an MP4 video under 50 MB encoded with H.264 or H.265.",
+                 "Import the video and export your Login Pack again."]
+    elif kind == "sound" and any(key in message for key in ("audio", "wav", "mp3", "soundpack.json")):
+        problem = "The Sound Pack contains a missing or unsupported audio item."
+        steps = ["Use WAV for sound effects and MP3 for music. Include at least one track.",
+                 "Check the item below and export the Sound Pack again."]
+    elif kind == "color" and ("color" in message or "xaml" in message):
+        problem = "The color palette could not be verified."
+        steps = ["Check the colors listed below and export the Color Pack again.",
+                 "If an unchanged export still fails, tell the maintainer your Creator version."]
+    elif kind == "visual" and any(key in message for key in ("jpg", "jpeg", "dimensions")):
+        problem = "A Visual Pack image could not be verified."
+        steps = ["Replace the affected image in Pack Creator and check its crop and size.",
+                 "Export again using the dimensions shown below, if listed."]
+    elif kind == "complete" and "completepack.json" in message:
+        problem = "The Complete Pack does not match its included packs."
+        steps = ["Select the correct component ZIPs again and export the Complete Pack.",
+                 "Include both a Visual Pack and a Login Pack. Sound and Color are optional."]
+
+    if component:
+        problem = f"Inside your Complete Pack ({PACK_DISPLAY[component]}):\n" + problem
+        steps.append("Replace that component and export the Complete Pack again.")
+    return [f"{stage} FAILED", f"Type: {display}", "", problem, "", "How to fix it",
+            *(f"{i}. {step}" for i, step in enumerate(steps, 1)), "", "Details", reason]
+
 
 
 def fail(message: str) -> None:
@@ -805,7 +916,11 @@ def validate_complete(archive: zipfile.ZipFile, files: dict[str, zipfile.ZipInfo
         child_bytes = archive.read(entry)
         if len(child_bytes) > MAX_DOWNLOAD_BYTES:
             fail(f"Nested {PACK_DISPLAY[child_type]} ZIP is too large.")
-        child_meta = validate_zip_stream(io.BytesIO(child_bytes), child_type, require_preview=False)
+        try:
+            child_meta = validate_zip_stream(io.BytesIO(child_bytes), child_type, require_preview=False)
+        except ValidationError as exc:
+            exc.component = child_type
+            raise
         for field in ("id", "name", "version"):
             declared_value = str(declaration.get(field, "")).strip()
             if declared_value != child_meta[field]:
@@ -1034,6 +1149,7 @@ def main() -> int:
     parser.add_argument("--report", type=Path, default=Path("submission-validation.txt"))
     args = parser.parse_args()
 
+    pack_type = args.type
     try:
         pack_type = resolve_pack_type(args.type)
         if args.zip:
@@ -1066,7 +1182,7 @@ def main() -> int:
         print("\n".join(report))
         return 0
     except ValidationError as exc:
-        report = ["VALIDATION FAILED", str(exc)]
+        report = failure_report("VALIDATION", exc, pack_type)
         write_report(args.report, report)
         print("\n".join(report), file=sys.stderr)
         return 1

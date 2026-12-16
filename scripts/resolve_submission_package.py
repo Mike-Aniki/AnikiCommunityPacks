@@ -39,6 +39,7 @@ from validate_submission import (
     PACK_TYPES,
     RAW_ZIP_URL,
     ValidationError,
+    failure_report,
     download,
     resolve_pack_type,
 )
@@ -420,6 +421,7 @@ def main() -> int:
     parser.add_argument("--report", type=Path, default=Path("submission-resolution.txt"))
     args = parser.parse_args()
 
+    pack_type = args.type
     try:
         pack_type = resolve_pack_type(args.type)
         issue_body = os.environ.get(args.issue_body_env, "")
@@ -437,12 +439,12 @@ def main() -> int:
         print("\n".join(lines))
         return 0
     except ValidationError as exc:
-        lines = ["SUBMISSION RESOLUTION FAILED", str(exc)]
+        lines = failure_report("UPLOAD", exc, pack_type)
         write_report(args.report, lines)
         print("\n".join(lines), file=sys.stderr)
         return 1
     except Exception as exc:
-        lines = ["SUBMISSION RESOLUTION FAILED", f"Unexpected resolver error: {exc}"]
+        lines = failure_report("UPLOAD", ValidationError(f"Unexpected resolver error: {exc}"), pack_type)
         write_report(args.report, lines)
         print("\n".join(lines), file=sys.stderr)
         return 1

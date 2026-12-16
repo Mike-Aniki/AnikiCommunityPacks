@@ -26,6 +26,7 @@ from validate_submission import (
     PACK_DISPLAY,
     PACK_TYPES,
     ValidationError,
+    failure_report,
     download as download_zip,
     extract_zip_url,
     resolve_pack_type,
@@ -366,6 +367,7 @@ def main() -> int:
     parser.add_argument("--report", type=Path, default=ROOT / "publication-report.txt")
     args = parser.parse_args()
 
+    pack_type = args.type
     try:
         pack_type = resolve_pack_type(args.type)
         display = PACK_DISPLAY[pack_type]
@@ -624,7 +626,7 @@ def main() -> int:
         return 0
 
     except (PublishError, ValidationError, CompleteComponentError) as exc:
-        report = ["PUBLICATION BLOCKED", str(exc)]
+        report = failure_report("PUBLICATION", exc, pack_type)
         write_report(args.report, report)
         print("\n".join(report), file=sys.stderr)
         return 1

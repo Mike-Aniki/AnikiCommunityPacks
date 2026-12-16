@@ -68,6 +68,20 @@
     },
     {
       "type": "color",
+      "id": "dreamcast-colors-936fde7d",
+      "name": "Dreamcast Colors",
+      "author": "Brioche23",
+      "owner": "BBBrioche23",
+      "version": "1.0.0",
+      "description": "A color pack inspired by the Sega Dreamcast.",
+      "previewUrl": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/dreamcast-colors-936fde7d.jpg",
+      "downloadUrl": "https://github.com/Mike-Aniki/AnikiCommunityPacks/releases/download/pack-dreamcast-colors-936fde7d-v1.0.0/dreamcast-colors-936fde7d-v1.0.0.zip",
+      "publishedAt": "2026-12-16",
+      "updatedAt": "2026-12-16",
+      "featured": false
+    },
+    {
+      "type": "color",
       "id": "fallout-nv-color-pack-e111b6f9",
       "name": "Fallout NV Color Pack",
       "author": "Hechmanic",

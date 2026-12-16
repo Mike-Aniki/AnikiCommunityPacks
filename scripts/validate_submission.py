@@ -110,7 +110,6 @@ SOUND_SLOTS = {
     "exit-game-details": ("audio/ExitGameDetails.wav", "sound", "wav"),
     "notification": ("audio/Noti.wav", "sound", "wav"),
     "session-summary": ("audio/SessionSummary.wav", "sound", "wav"),
-    "warning": ("audio/Warning.wav", "sound", "wav"),
     "application-stopped": ("audio/Events/ApplicationStopped.wav", "sound", "wav"),
     "game-installed": ("audio/Events/GameInstalled.wav", "sound", "wav"),
     "game-starting": ("audio/Events/GameStarting.wav", "sound", "wav"),
@@ -127,6 +126,7 @@ SOUND_SLOTS = {
 # Accepted only for backward compatibility with Sound Packs exported by older
 # Creator versions. ChangeDisplay.wav is no longer a current Aniki sound slot.
 LEGACY_SOUND_SLOTS = {
+    "warning": ("audio/Warning.wav", "sound", "wav"),
     "home-hub-open": ("audio/HomeHubOpen.wav", "sound", "wav"),
     "home-hub-close": ("audio/HomeHubClose.wav", "sound", "wav"),
     "change-display": ("audio/ChangeDisplay.wav", "sound", "wav"),
@@ -169,7 +169,9 @@ MASTER_COLOR_KEYS = {
     "secondaryText",
     "highlightText",
 }
-OPTIONAL_MASTER_COLOR_KEYS = {"badges", "activeButtons", "outgoingMessages", "cinematicOverlay"}
+OPTIONAL_MASTER_COLOR_KEYS = {
+    "badges", "activeButtons", "activeButtonText", "outgoingMessages", "cinematicOverlay",
+}
 
 COLOR_VALUE = re.compile(r"^#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?$")
 
@@ -573,11 +575,19 @@ def validate_color(archive: zipfile.ZipFile, files: dict[str, zipfile.ZipInfo]) 
     if str(manifest.get("resource", "")).strip().casefold() != "colors.xaml":
         fail("colorpack.json resource must be colors.xaml.")
     master_colors = manifest.get("masterColors")
-    if (not isinstance(master_colors, dict) or not MASTER_COLOR_KEYS.issubset(master_colors)
-            or not set(master_colors).issubset(MASTER_COLOR_KEYS | OPTIONAL_MASTER_COLOR_KEYS)):
-        fail("colorpack.json must contain the 15 legacy master colors and only supported optional Creator 2.0 colors.")
-    for key in master_colors:
-        if not COLOR_VALUE.fullmatch(str(master_colors.get(key, "")).strip()):
+    if not isinstance(master_colors, dict):
+        fail("colorpack.json must contain a masterColors object.")
+    missing = MASTER_COLOR_KEYS - master_colors.keys()
+    unknown = master_colors.keys() - MASTER_COLOR_KEYS - OPTIONAL_MASTER_COLOR_KEYS
+    if missing:
+        fail("colorpack.json is missing master colors: " + ", ".join(sorted(missing)))
+    if unknown:
+        fail("colorpack.json contains unsupported master colors: " + ", ".join(sorted(unknown)))
+    for key, value in master_colors.items():
+        # Creator inherits primaryText when activeButtonText is blank.
+        if key == "activeButtonText" and isinstance(value, str) and not value.strip():
+            continue
+        if not isinstance(value, str) or not COLOR_VALUE.fullmatch(value.strip()):
             fail(f"colorpack.json contains an invalid master color: {key}")
     colors_entry = find_entry(files, "colors.xaml")
     assert colors_entry is not None

@@ -1902,6 +1902,20 @@
     },
     {
       "type": "visual",
+      "id": "dreamcast-db948152",
+      "name": "Dreamcast",
+      "author": "Brioche23",
+      "owner": "BBBrioche23",
+      "version": "1.0.4",
+      "description": "A dreamcast-inspired visual pack.",
+      "previewUrl": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/dreamcast-db948152.jpg",
+      "downloadUrl": "https://github.com/Mike-Aniki/AnikiCommunityPacks/releases/download/pack-dreamcast-db948152-v1.0.4/dreamcast-db948152-v1.0.4.zip",
+      "publishedAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "featured": false
+    },
+    {
+      "type": "visual",
       "id": "dreamcast-f72f797d",
       "name": "Dreamcast",
       "author": "Brioche23",

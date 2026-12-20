@@ -98,6 +98,22 @@
     },
     {
       "type": "color",
+      "id": "final-fantasy-xv-original-menu-84ed2caa",
+      "name": "Final Fantasy XV - Colors Menu",
+      "author": "Mike-Aniki",
+      "owner": "Mike-Aniki",
+      "version": "1.0.0",
+      "description": "Inspired by the original FFXV menus: translucent indigo panels, pale gold titles, electric blue focus and turquoise gauges.",
+      "previewUrl": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/final-fantasy-xv-b38d944f/color.png",
+      "downloadUrl": "https://github.com/Mike-Aniki/AnikiCommunityPacks/releases/download/pack-final-fantasy-xv-b38d944f-v1.0.0/final-fantasy-xv-original-menu-84ed2caa-v1.0.0.zip",
+      "publishedAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "featured": false,
+      "parentCompletePackId": "final-fantasy-xv-b38d944f",
+      "generatedFromCompletePack": true
+    },
+    {
+      "type": "color",
       "id": "ghost-in-the-shell-4529f391",
       "name": "Ghost in the shell",
       "author": "Mike Aniki",
@@ -528,6 +544,32 @@
         "visual": "final-fantasy-x-2-680a604e",
         "login": "yrp-in-position-21719387",
         "sound": "final-fantasy-x-2-8e703099"
+      }
+    },
+    {
+      "type": "complete",
+      "id": "final-fantasy-xv-b38d944f",
+      "name": "Final Fantasy XV",
+      "author": "Mike Aniki",
+      "owner": "Mike-Aniki",
+      "version": "1.0.0",
+      "description": "Complete Final Fantasy XV Pack featuring official artwork, authentic UI sounds, music from the original soundtrack, menu-inspired colors and cinematic login.",
+      "previewUrl": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/final-fantasy-xv-b38d944f.jpg",
+      "downloadUrl": "https://github.com/Mike-Aniki/AnikiCommunityPacks/releases/download/pack-final-fantasy-xv-b38d944f-v1.0.0/final-fantasy-xv-b38d944f-v1.0.0.zip",
+      "publishedAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "featured": false,
+      "packPreviews": {
+        "visual": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/final-fantasy-xv-b38d944f/visual.jpg",
+        "login": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/final-fantasy-xv-b38d944f/login.png",
+        "sound": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/final-fantasy-xv-b38d944f/sound.jpg",
+        "color": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/final-fantasy-xv-b38d944f/color.png"
+      },
+      "componentIds": {
+        "visual": "final-fantasy-15-visual-pack-58e12094",
+        "login": "final-fantasy-15-login-b04cf4ac",
+        "sound": "final-fantasy-xv-sound-pack-68b067f3",
+        "color": "final-fantasy-xv-original-menu-84ed2caa"
       }
     },
     {
@@ -1110,6 +1152,22 @@
     },
     {
       "type": "login",
+      "id": "final-fantasy-15-login-b04cf4ac",
+      "name": "Final Fantasy XV - Login",
+      "author": "Mike Aniki",
+      "owner": "Mike-Aniki",
+      "version": "1.0.0",
+      "description": "Final Fantasy XV Login Pack featuring a cinematic sequence of Noctis seated on the royal throne.",
+      "previewUrl": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/final-fantasy-xv-b38d944f/login.png",
+      "downloadUrl": "https://github.com/Mike-Aniki/AnikiCommunityPacks/releases/download/pack-final-fantasy-xv-b38d944f-v1.0.0/final-fantasy-15-login-b04cf4ac-v1.0.0.zip",
+      "publishedAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "featured": false,
+      "parentCompletePackId": "final-fantasy-xv-b38d944f",
+      "generatedFromCompletePack": true
+    },
+    {
+      "type": "login",
       "id": "mon-pack-login-04a0e852",
       "name": "Fnaf Login",
       "author": "Lcm213",
@@ -1544,6 +1602,22 @@
     },
     {
       "type": "sound",
+      "id": "final-fantasy-xv-sound-pack-68b067f3",
+      "name": "Final Fantasy XV - Sound Pack",
+      "author": "Mike Aniki",
+      "owner": "Mike-Aniki",
+      "version": "1.0.0",
+      "description": "Final Fantasy XV Sound Pack featuring original in-game UI sound effects and music from the official soundtrack.",
+      "previewUrl": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/final-fantasy-xv-b38d944f/sound.jpg",
+      "downloadUrl": "https://github.com/Mike-Aniki/AnikiCommunityPacks/releases/download/pack-final-fantasy-xv-b38d944f-v1.0.0/final-fantasy-xv-sound-pack-68b067f3-v1.0.0.zip",
+      "publishedAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "featured": false,
+      "parentCompletePackId": "final-fantasy-xv-b38d944f",
+      "generatedFromCompletePack": true
+    },
+    {
+      "type": "sound",
       "id": "fnaf-sound-47979bb5",
       "name": "Fnaf Sound",
       "author": "Lcm213",
@@ -1958,6 +2032,22 @@
       "updatedAt": "2026-09-06",
       "featured": false,
       "parentCompletePackId": "final-fantasy-x-2-07e92e93"
+    },
+    {
+      "type": "visual",
+      "id": "final-fantasy-15-visual-pack-58e12094",
+      "name": "Final Fantasy XV - Visual Pack",
+      "author": "Mike Aniki",
+      "owner": "Mike-Aniki",
+      "version": "1.0.0",
+      "description": "Final Fantasy XV visual pack featuring a selection of landscapes, official artwork, and iconic scenes from the game.",
+      "previewUrl": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/final-fantasy-xv-b38d944f/visual.jpg",
+      "downloadUrl": "https://github.com/Mike-Aniki/AnikiCommunityPacks/releases/download/pack-final-fantasy-xv-b38d944f-v1.0.0/final-fantasy-15-visual-pack-58e12094-v1.0.0.zip",
+      "publishedAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "featured": false,
+      "parentCompletePackId": "final-fantasy-xv-b38d944f",
+      "generatedFromCompletePack": true
     },
     {
       "type": "visual",

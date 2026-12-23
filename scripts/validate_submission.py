@@ -77,11 +77,11 @@ EXPECTED_VISUAL_IMAGES = {
     "MainMenu.jpg": (531, 986),
     "FrameSettingsBackground.jpg": (1920, 1080),
     "MessageBox.jpg": (830, 429),
-    "Login.jpg": (550, 200),
+    "Login.jpg": (1180, 370),
 }
 
-# Preserve original login dimensions used by Creator 1.x.
-LEGACY_VISUAL_IMAGE_SIZES = {"Login.jpg": {(857, 238)}, "FrameSettingsBackground.jpg": {(1247, 900)}}
+# Preserve login dimensions used by Creator 1.x (857x238) and up to 3.0.5 (550x200).
+LEGACY_VISUAL_IMAGE_SIZES = {"Login.jpg": {(857, 238), (550, 200)}, "FrameSettingsBackground.jpg": {(1247, 900)}}
 
 # Validate optional views and retired menu images whenever present.
 OPTIONAL_VISUAL_IMAGES = {

@@ -82,6 +82,22 @@
     },
     {
       "type": "color",
+      "id": "fallout-color-pack-5ca4832c",
+      "name": "Fallout Color Pack",
+      "author": "Hechmanic",
+      "owner": "hechmanic",
+      "version": "2.0.0",
+      "description": "Updated for v4 of the Aniki ΡeΜake theme",
+      "previewUrl": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/fallout-wanderer-complete-pack-83ead33b/color.jpg",
+      "downloadUrl": "https://github.com/Mike-Aniki/AnikiCommunityPacks/releases/download/pack-fallout-wanderer-complete-pack-83ead33b-v2.0.0/fallout-color-pack-5ca4832c-v2.0.0.zip",
+      "publishedAt": "2026-12-24",
+      "updatedAt": "2026-12-24",
+      "featured": false,
+      "parentCompletePackId": "fallout-wanderer-complete-pack-83ead33b",
+      "generatedFromCompletePack": true
+    },
+    {
+      "type": "color",
       "id": "fallout-nv-color-pack-e111b6f9",
       "name": "Fallout NV Color Pack",
       "author": "Hechmanic",
@@ -494,6 +510,32 @@
         "login": "skyrim-login-e40a08e9",
         "sound": "skyrim-soundspack-b8c25fd9",
         "color": "skyrim-color-pack-e6838c39"
+      }
+    },
+    {
+      "type": "complete",
+      "id": "fallout-wanderer-complete-pack-83ead33b",
+      "name": "Fallout Wanderer Complete Pack",
+      "author": "Hechmanic",
+      "owner": "hechmanic",
+      "version": "2.0.0",
+      "description": "War. War never changes... but your game launcher just did.\r\n\r\nUpdated for v4 of the Aniki remake theme",
+      "previewUrl": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/fallout-wanderer-complete-pack-83ead33b.jpg",
+      "downloadUrl": "https://github.com/Mike-Aniki/AnikiCommunityPacks/releases/download/pack-fallout-wanderer-complete-pack-83ead33b-v2.0.0/fallout-wanderer-complete-pack-83ead33b-v2.0.0.zip",
+      "publishedAt": "2026-12-24",
+      "updatedAt": "2026-12-24",
+      "featured": false,
+      "packPreviews": {
+        "visual": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/fallout-wanderer-complete-pack-83ead33b/visual.jpg",
+        "login": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/fallout-wanderer-complete-pack-83ead33b/login.jpg",
+        "sound": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/fallout-wanderer-complete-pack-83ead33b/sound.jpg",
+        "color": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/fallout-wanderer-complete-pack-83ead33b/color.jpg"
+      },
+      "componentIds": {
+        "visual": "fallout-visual-pack-ae9f24ff",
+        "login": "fallout-login-screen-1ee30177",
+        "sound": "fallout-sound-pack-67236f62",
+        "color": "fallout-color-pack-5ca4832c"
       }
     },
     {
@@ -1136,6 +1178,22 @@
     },
     {
       "type": "login",
+      "id": "fallout-login-screen-1ee30177",
+      "name": "Fallout Login Screen",
+      "author": "Hechmanic",
+      "owner": "hechmanic",
+      "version": "2.0.0",
+      "description": "Updated for v4 of the Aniki ΡeΜake theme",
+      "previewUrl": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/fallout-wanderer-complete-pack-83ead33b/login.jpg",
+      "downloadUrl": "https://github.com/Mike-Aniki/AnikiCommunityPacks/releases/download/pack-fallout-wanderer-complete-pack-83ead33b-v2.0.0/fallout-login-screen-1ee30177-v2.0.0.zip",
+      "publishedAt": "2026-12-24",
+      "updatedAt": "2026-12-24",
+      "featured": false,
+      "parentCompletePackId": "fallout-wanderer-complete-pack-83ead33b",
+      "generatedFromCompletePack": true
+    },
+    {
+      "type": "login",
       "id": "aniki-reveria-aa90f738",
       "name": "Fantasia Prelude",
       "author": "Ammz",
@@ -1567,6 +1625,22 @@
       "publishedAt": "2026-09-11",
       "updatedAt": "2026-09-17",
       "featured": false
+    },
+    {
+      "type": "sound",
+      "id": "fallout-sound-pack-67236f62",
+      "name": "Fallout Sound Pack",
+      "author": "Hechmanic",
+      "owner": "hechmanic",
+      "version": "2.0.0",
+      "description": "Updated for v4 of the Aniki remake theme",
+      "previewUrl": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/fallout-wanderer-complete-pack-83ead33b/sound.jpg",
+      "downloadUrl": "https://github.com/Mike-Aniki/AnikiCommunityPacks/releases/download/pack-fallout-wanderer-complete-pack-83ead33b-v2.0.0/fallout-sound-pack-67236f62-v2.0.0.zip",
+      "publishedAt": "2026-12-24",
+      "updatedAt": "2026-12-24",
+      "featured": false,
+      "parentCompletePackId": "fallout-wanderer-complete-pack-83ead33b",
+      "generatedFromCompletePack": true
     },
     {
       "type": "sound",
@@ -2016,6 +2090,22 @@
       "updatedAt": "2026-11-22",
       "featured": false,
       "parentCompletePackId": "fallout-wanderer-complete-pack-f8307c9c",
+      "generatedFromCompletePack": true
+    },
+    {
+      "type": "visual",
+      "id": "fallout-visual-pack-ae9f24ff",
+      "name": "Fallout Visual Pack",
+      "author": "Hechmanic",
+      "owner": "hechmanic",
+      "version": "2.0.0",
+      "description": "Updated for v4 of the Aniki ReMake theme",
+      "previewUrl": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/fallout-wanderer-complete-pack-83ead33b/visual.jpg",
+      "downloadUrl": "https://github.com/Mike-Aniki/AnikiCommunityPacks/releases/download/pack-fallout-wanderer-complete-pack-83ead33b-v2.0.0/fallout-visual-pack-ae9f24ff-v2.0.0.zip",
+      "publishedAt": "2026-12-24",
+      "updatedAt": "2026-12-24",
+      "featured": false,
+      "parentCompletePackId": "fallout-wanderer-complete-pack-83ead33b",
       "generatedFromCompletePack": true
     },
     {

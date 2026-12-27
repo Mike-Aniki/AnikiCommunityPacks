@@ -289,6 +289,22 @@
     },
     {
       "type": "color",
+      "id": "custom-color-pack-86a9f365",
+      "name": "Warframe Color Pack",
+      "author": "Hechmanic",
+      "owner": "hechmanic",
+      "version": "1.0.0",
+      "description": "Color Palette from Warframe",
+      "previewUrl": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/warframe-complete-pack-a524152c/color.jpg",
+      "downloadUrl": "https://github.com/Mike-Aniki/AnikiCommunityPacks/releases/download/pack-warframe-complete-pack-a524152c-v1.0.0/custom-color-pack-86a9f365-v1.0.0.zip",
+      "publishedAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "featured": false,
+      "parentCompletePackId": "warframe-complete-pack-a524152c",
+      "generatedFromCompletePack": true
+    },
+    {
+      "type": "color",
       "id": "xbox-reimagined-theme-color-8053977b",
       "name": "XBOX Reimagined – Theme Color",
       "author": "Ammz",
@@ -860,6 +876,32 @@
     },
     {
       "type": "complete",
+      "id": "warframe-complete-pack-a524152c",
+      "name": "Warframe Complete Pack",
+      "author": "Hechmanic",
+      "owner": "hechmanic",
+      "version": "1.0.0",
+      "description": "Wake up, Tenno... your backlog awaits...",
+      "previewUrl": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/warframe-complete-pack-a524152c.jpg",
+      "downloadUrl": "https://github.com/Mike-Aniki/AnikiCommunityPacks/releases/download/pack-warframe-complete-pack-a524152c-v1.0.0/warframe-complete-pack-a524152c-v1.0.0.zip",
+      "publishedAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "featured": false,
+      "packPreviews": {
+        "visual": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/warframe-complete-pack-a524152c/visual.jpg",
+        "login": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/warframe-complete-pack-a524152c/login.jpg",
+        "sound": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/warframe-complete-pack-a524152c/sound.jpg",
+        "color": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/warframe-complete-pack-a524152c/color.jpg"
+      },
+      "componentIds": {
+        "visual": "custom-visual-pack-7bcc15bd",
+        "login": "warframe-login-screen-30a3adf6",
+        "sound": "warframe-sounds-pack-ccc32c5b",
+        "color": "custom-color-pack-86a9f365"
+      }
+    },
+    {
+      "type": "complete",
       "id": "xbox-reimagined-complete-pack-d9fe1c5e",
       "name": "XBOX Reimagined – Complete Pack",
       "author": "Ammz",
@@ -1386,6 +1428,22 @@
     },
     {
       "type": "login",
+      "id": "warframe-login-screen-30a3adf6",
+      "name": "Warframe Login Screen",
+      "author": "Hechmanic",
+      "owner": "hechmanic",
+      "version": "1.0.0",
+      "description": "Warframe Login Screen for Aniki Remake theme",
+      "previewUrl": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/warframe-complete-pack-a524152c/login.jpg",
+      "downloadUrl": "https://github.com/Mike-Aniki/AnikiCommunityPacks/releases/download/pack-warframe-complete-pack-a524152c-v1.0.0/warframe-login-screen-30a3adf6-v1.0.0.zip",
+      "publishedAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "featured": false,
+      "parentCompletePackId": "warframe-complete-pack-a524152c",
+      "generatedFromCompletePack": true
+    },
+    {
+      "type": "login",
       "id": "xbox-series-x-s-login-screen-eaf3ea8b",
       "name": "Xbox Series X|S – Login Screen",
       "author": "Ammz",
@@ -1788,6 +1846,22 @@
       "updatedAt": "2026-12-22",
       "featured": false,
       "parentCompletePackId": "the-blood-of-dawnwalker-dc8b2f97",
+      "generatedFromCompletePack": true
+    },
+    {
+      "type": "sound",
+      "id": "warframe-sounds-pack-ccc32c5b",
+      "name": "Warframe Sounds Pack",
+      "author": "Hechmanic",
+      "owner": "hechmanic",
+      "version": "1.0.0",
+      "description": "Original Warframe UI sounds",
+      "previewUrl": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/warframe-complete-pack-a524152c/sound.jpg",
+      "downloadUrl": "https://github.com/Mike-Aniki/AnikiCommunityPacks/releases/download/pack-warframe-complete-pack-a524152c-v1.0.0/warframe-sounds-pack-ccc32c5b-v1.0.0.zip",
+      "publishedAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "featured": false,
+      "parentCompletePackId": "warframe-complete-pack-a524152c",
       "generatedFromCompletePack": true
     },
     {
@@ -2232,6 +2306,22 @@
       "updatedAt": "2026-09-18",
       "featured": false,
       "parentCompletePackId": "the-last-of-us-complete-pack-f9d62189",
+      "generatedFromCompletePack": true
+    },
+    {
+      "type": "visual",
+      "id": "custom-visual-pack-7bcc15bd",
+      "name": "Warframe Visuals Pack",
+      "author": "Hechmanic",
+      "owner": "hechmanic",
+      "version": "1.0.0",
+      "description": "Visuals Pack",
+      "previewUrl": "https://raw.githubusercontent.com/Mike-Aniki/AnikiCommunityPacks/main/previews/warframe-complete-pack-a524152c/visual.jpg",
+      "downloadUrl": "https://github.com/Mike-Aniki/AnikiCommunityPacks/releases/download/pack-warframe-complete-pack-a524152c-v1.0.0/custom-visual-pack-7bcc15bd-v1.0.0.zip",
+      "publishedAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "featured": false,
+      "parentCompletePackId": "warframe-complete-pack-a524152c",
       "generatedFromCompletePack": true
     },
     {
